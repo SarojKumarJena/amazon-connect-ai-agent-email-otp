@@ -202,8 +202,8 @@ class Ctx:
                                            description="Voice self-service: email OTP, service menu, transfer"
                                            )["aiPrompt"]["aiPromptId"]
             print("  AI prompt created:", name)
-        v = self.qc.create_ai_prompt_version(assistantId=aid, aiPromptId=pid)["aiPrompt"]
-        print("    prompt version:", v.get("versionNumber", "?"), "in domain", asst["name"])
+        v = self.qc.create_ai_prompt_version(assistantId=aid, aiPromptId=pid)
+        print("    prompt version:", v.get("versionNumber", "created"), "in domain", asst["name"])
 
     def routing_profile_queues(self):
         if not self.a.routing_profile:
