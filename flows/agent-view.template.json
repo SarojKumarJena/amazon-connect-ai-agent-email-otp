@@ -1,0 +1,121 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "4649e60e-da83-4be4-af3d-0839ebc45e42",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "4649e60e-da83-4be4-af3d-0839ebc45e42": {
+        "position": {
+          "x": 200,
+          "y": 40
+        }
+      },
+      "a9a79d44-967b-493c-977d-2b4bc02332f9": {
+        "position": {
+          "x": 520,
+          "y": 40
+        }
+      }
+    }
+  },
+  "Actions": [
+    {
+      "Identifier": "4649e60e-da83-4be4-af3d-0839ebc45e42",
+      "Type": "ShowView",
+      "Parameters": {
+        "ViewResource": {
+          "Id": "arn:aws:connect:{{REGION}}:aws:view/detail"
+        },
+        "InvocationTimeLimitSeconds": "900",
+        "ViewData": {
+          "Heading": "SecureLife Insurance - verified caller details",
+          "Description": "$.Attributes.escalationSummary",
+          "AttributeBar": [
+            {
+              "Label": "Verification",
+              "Value": "$.Attributes.verificationStatus"
+            },
+            {
+              "Label": "Method",
+              "Value": "$.Attributes.authMethod"
+            },
+            {
+              "Label": "First name",
+              "Value": "$.Attributes.custFirstName"
+            },
+            {
+              "Label": "Last name",
+              "Value": "$.Attributes.custLastName"
+            },
+            {
+              "Label": "Email",
+              "Value": "$.Attributes.custEmail",
+              "Copyable": true
+            },
+            {
+              "Label": "Phone",
+              "Value": "$.Attributes.custPhone",
+              "Copyable": true
+            },
+            {
+              "Label": "Account number",
+              "Value": "$.Attributes.custAccount",
+              "Copyable": true
+            },
+            {
+              "Label": "Menu choice",
+              "Value": "$.Attributes.menuSelection"
+            },
+            {
+              "Label": "Intent",
+              "Value": "$.Attributes.customerIntent"
+            },
+            {
+              "Label": "Sentiment",
+              "Value": "$.Attributes.sentiment"
+            },
+            {
+              "Label": "Transfer reason",
+              "Value": "$.Attributes.escalationReason"
+            },
+            {
+              "Label": "Caller ID",
+              "Value": "$.Attributes.callerNumber"
+            }
+          ],
+          "Sections": [
+            {
+              "TemplateString": "<TextContent><h3>AI agent summary</h3><p>The caller was handled by the SecureLife AI agent before transfer. Verification above is from the email one-time passcode check. Never ask the caller to read the code again.</p></TextContent>"
+            }
+          ]
+        }
+      },
+      "Transitions": {
+        "NextAction": "a9a79d44-967b-493c-977d-2b4bc02332f9",
+        "Errors": [
+          {
+            "NextAction": "a9a79d44-967b-493c-977d-2b4bc02332f9",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "a9a79d44-967b-493c-977d-2b4bc02332f9",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "a9a79d44-967b-493c-977d-2b4bc02332f9",
+            "ErrorType": "TimeLimitExceeded"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "a9a79d44-967b-493c-977d-2b4bc02332f9",
+      "Type": "EndFlowExecution",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

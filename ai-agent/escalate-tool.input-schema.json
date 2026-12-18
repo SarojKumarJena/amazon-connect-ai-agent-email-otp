@@ -1,0 +1,62 @@
+{
+  "type": "object",
+  "properties": {
+    "verificationStatus": {
+      "type": "string",
+      "description": "VERIFIED only after VerifyOtp returned VALID in this call, otherwise NOT_VERIFIED",
+      "enum": [
+        "VERIFIED",
+        "NOT_VERIFIED"
+      ]
+    },
+    "menuSelection": {
+      "type": "string",
+      "description": "Service team the caller chose. Use GeneralAgent when NOT_VERIFIED",
+      "enum": [
+        "PolicyRenewal",
+        "Claims",
+        "PremiumPayment",
+        "UpdateDetails",
+        "GeneralAgent"
+      ]
+    },
+    "customerIntent": {
+      "type": "string",
+      "description": "Short phrase describing what the caller wants"
+    },
+    "sentiment": {
+      "type": "string",
+      "description": "Caller emotional state",
+      "enum": [
+        "positive",
+        "neutral",
+        "frustrated"
+      ]
+    },
+    "escalationReason": {
+      "type": "string",
+      "description": "Why the call is being transferred",
+      "enum": [
+        "menu_selection",
+        "customer_request",
+        "profile_not_found",
+        "otp_limit",
+        "verification_failed",
+        "technical_issue"
+      ]
+    },
+    "escalationSummary": {
+      "type": "string",
+      "description": "One or two sentences for the human agent: who called, why, verification result and attempts. Never include a passcode.",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "verificationStatus",
+    "menuSelection",
+    "customerIntent",
+    "sentiment",
+    "escalationReason",
+    "escalationSummary"
+  ]
+}

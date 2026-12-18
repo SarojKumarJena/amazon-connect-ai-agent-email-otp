@@ -1,0 +1,31 @@
+{
+  "input": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "otp": {
+          "type": "string",
+          "description": "The 6-digit code the caller spoke or typed, digits only, for example 427916"
+        }
+      },
+      "required": [
+        "otp"
+      ]
+    }
+  },
+  "resultData": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "VALID, INVALID, EXPIRED, LOCKED, NOT_FOUND, BAD_REQUEST or ERROR"
+        },
+        "attemptsLeft": {
+          "type": "string",
+          "description": "Verification attempts remaining"
+        }
+      }
+    }
+  }
+}

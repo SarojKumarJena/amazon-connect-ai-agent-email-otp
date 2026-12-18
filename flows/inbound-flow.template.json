@@ -1,0 +1,540 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "f14f8ce3-1ec3-487e-8a17-1782b5f15e8d",
+  "Metadata": {
+    "entryPointPosition": {
+      "x": 40,
+      "y": 40
+    },
+    "ActionMetadata": {
+      "f14f8ce3-1ec3-487e-8a17-1782b5f15e8d": {
+        "position": {
+          "x": 160,
+          "y": 40
+        }
+      },
+      "d3f87ebc-13c7-4940-853b-345e3ed067e4": {
+        "position": {
+          "x": 160,
+          "y": 230
+        }
+      },
+      "c5828508-9ad9-4dc7-a097-fd378c689e28": {
+        "position": {
+          "x": 160,
+          "y": 420
+        }
+      },
+      "9b07ed98-d6c0-42cc-abe9-d0429d604535": {
+        "position": {
+          "x": 160,
+          "y": 610
+        }
+      },
+      "c7500860-4cb0-4c7c-8208-8903c3df19dc": {
+        "position": {
+          "x": 460,
+          "y": 40
+        }
+      },
+      "34025091-c9f5-4791-9a35-b86212875b83": {
+        "position": {
+          "x": 460,
+          "y": 230
+        }
+      },
+      "4fe8ed84-6c8e-4966-8c5d-2cbd228d6565": {
+        "position": {
+          "x": 460,
+          "y": 420
+        }
+      },
+      "f97d2046-566e-4ab8-8f58-cea061537d65": {
+        "position": {
+          "x": 460,
+          "y": 610
+        }
+      },
+      "e32d8463-5a7d-4b33-9dbb-e275f2c4a01b": {
+        "position": {
+          "x": 460,
+          "y": 800
+        }
+      },
+      "144a5321-395d-4d27-9c2d-2fe0935f907c": {
+        "position": {
+          "x": 460,
+          "y": 990
+        }
+      },
+      "351dd95f-1669-4364-a8ff-9f033ec738f1": {
+        "position": {
+          "x": 460,
+          "y": 1180
+        }
+      },
+      "2dc12892-50b7-4e01-abd5-53300933d8b9": {
+        "position": {
+          "x": 760,
+          "y": 40
+        }
+      },
+      "4ade6430-a681-434c-ae2b-dd4edbd55c92": {
+        "position": {
+          "x": 760,
+          "y": 230
+        }
+      },
+      "3f4ca288-39b5-43bb-b8ea-e6f3c10b74f8": {
+        "position": {
+          "x": 760,
+          "y": 420
+        }
+      },
+      "250d3438-f3cb-49d4-915e-94219a441a70": {
+        "position": {
+          "x": 760,
+          "y": 610
+        }
+      },
+      "556d2403-27ea-4934-ba0b-c6751eb1cac1": {
+        "position": {
+          "x": 760,
+          "y": 800
+        }
+      },
+      "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f": {
+        "position": {
+          "x": 1060,
+          "y": 40
+        }
+      },
+      "a5a62b1f-bc07-421d-a5e6-817338880b11": {
+        "position": {
+          "x": 1060,
+          "y": 230
+        }
+      },
+      "3f61e358-0b2e-496d-9d98-bd0bb6ab759b": {
+        "position": {
+          "x": 1060,
+          "y": 420
+        }
+      }
+    }
+  },
+  "Actions": [
+    {
+      "Identifier": "f14f8ce3-1ec3-487e-8a17-1782b5f15e8d",
+      "Type": "UpdateFlowLoggingBehavior",
+      "Parameters": {
+        "FlowLoggingBehavior": "Enabled"
+      },
+      "Transitions": {
+        "NextAction": "d3f87ebc-13c7-4940-853b-345e3ed067e4"
+      }
+    },
+    {
+      "Identifier": "d3f87ebc-13c7-4940-853b-345e3ed067e4",
+      "Type": "UpdateContactTextToSpeechVoice",
+      "Parameters": {
+        "TextToSpeechVoice": "Joanna",
+        "TextToSpeechEngine": "Neural",
+        "TextToSpeechStyle": "None"
+      },
+      "Transitions": {
+        "NextAction": "c5828508-9ad9-4dc7-a097-fd378c689e28",
+        "Errors": [
+          {
+            "NextAction": "c5828508-9ad9-4dc7-a097-fd378c689e28",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "c5828508-9ad9-4dc7-a097-fd378c689e28",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Welcome to SecureLife Insurance. This call may be recorded for quality and training."
+      },
+      "Transitions": {
+        "NextAction": "9b07ed98-d6c0-42cc-abe9-d0429d604535",
+        "Errors": [
+          {
+            "NextAction": "9b07ed98-d6c0-42cc-abe9-d0429d604535",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "9b07ed98-d6c0-42cc-abe9-d0429d604535",
+      "Type": "CreateWisdomSession",
+      "Parameters": {
+        "WisdomAssistantArn": "{{ASSISTANT_ARN}}"
+      },
+      "Transitions": {
+        "NextAction": "c7500860-4cb0-4c7c-8208-8903c3df19dc",
+        "Errors": [
+          {
+            "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "c7500860-4cb0-4c7c-8208-8903c3df19dc",
+      "Type": "ConnectParticipantWithLexBot",
+      "Parameters": {
+        "Text": "Hi, I am the SecureLife virtual assistant. How can I help you today?",
+        "LexV2Bot": {
+          "AliasArn": "{{BOT_ALIAS_ARN}}"
+        },
+        "LexSessionAttributes": {
+          "x-amz-lex:q-in-connect:session-arn": "$.Wisdom.SessionArn",
+          "x-amz-lex:audio:start-timeout-ms:*:*": "8000",
+          "x-amz-lex:audio:end-timeout-ms:*:*": "1200",
+          "x-amz-lex:audio:max-length-ms:*:*": "20000",
+          "x-amz-lex:allow-interrupt:*:*": "true",
+          "x-amz-lex:dtmf:end-timeout-ms:*:*": "3000",
+          "x-amz-lex:dtmf:max-length:*:*": "8",
+          "x-amz-lex:dtmf:end-character:*:*": "#"
+        }
+      },
+      "Transitions": {
+        "NextAction": "34025091-c9f5-4791-9a35-b86212875b83",
+        "Errors": [
+          {
+            "NextAction": "34025091-c9f5-4791-9a35-b86212875b83",
+            "ErrorType": "NoMatchingCondition"
+          },
+          {
+            "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "34025091-c9f5-4791-9a35-b86212875b83",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.Lex.SessionAttributes.Tool"
+      },
+      "Transitions": {
+        "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+        "Errors": [
+          {
+            "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "4fe8ed84-6c8e-4966-8c5d-2cbd228d6565",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Escalate"
+              ]
+            }
+          },
+          {
+            "NextAction": "351dd95f-1669-4364-a8ff-9f033ec738f1",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Complete"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "4fe8ed84-6c8e-4966-8c5d-2cbd228d6565",
+      "Type": "GetCustomerProfile",
+      "Parameters": {
+        "ProfileRequestData": {
+          "IdentifierName": "_phone",
+          "IdentifierValue": "$.CustomerEndpoint.Address"
+        },
+        "ProfileResponseData": [
+          "FirstName",
+          "LastName",
+          "EmailAddress",
+          "PhoneNumber",
+          "AccountNumber"
+        ]
+      },
+      "Transitions": {
+        "NextAction": "f97d2046-566e-4ab8-8f58-cea061537d65",
+        "Errors": [
+          {
+            "NextAction": "f97d2046-566e-4ab8-8f58-cea061537d65",
+            "ErrorType": "NoneFoundError"
+          },
+          {
+            "NextAction": "f97d2046-566e-4ab8-8f58-cea061537d65",
+            "ErrorType": "MultipleFoundError"
+          },
+          {
+            "NextAction": "f97d2046-566e-4ab8-8f58-cea061537d65",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "f97d2046-566e-4ab8-8f58-cea061537d65",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "TargetContact": "Current",
+        "Attributes": {
+          "verificationStatus": "$.Lex.SessionAttributes.verificationStatus",
+          "menuSelection": "$.Lex.SessionAttributes.menuSelection",
+          "customerIntent": "$.Lex.SessionAttributes.customerIntent",
+          "sentiment": "$.Lex.SessionAttributes.sentiment",
+          "escalationReason": "$.Lex.SessionAttributes.escalationReason",
+          "escalationSummary": "$.Lex.SessionAttributes.escalationSummary",
+          "authMethod": "EMAIL_OTP_AI_AGENT",
+          "custFirstName": "$.Customer.FirstName",
+          "custLastName": "$.Customer.LastName",
+          "custEmail": "$.Customer.EmailAddress",
+          "custPhone": "$.Customer.PhoneNumber",
+          "custAccount": "$.Customer.AccountNumber",
+          "custProfileId": "$.Customer.ProfileId",
+          "callerNumber": "$.CustomerEndpoint.Address"
+        }
+      },
+      "Transitions": {
+        "NextAction": "e32d8463-5a7d-4b33-9dbb-e275f2c4a01b",
+        "Errors": [
+          {
+            "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "e32d8463-5a7d-4b33-9dbb-e275f2c4a01b",
+      "Type": "UpdateContactEventHooks",
+      "Parameters": {
+        "EventHooks": {
+          "DefaultAgentUI": "{{AGENT_VIEW_FLOW_ARN}}"
+        }
+      },
+      "Transitions": {
+        "NextAction": "144a5321-395d-4d27-9c2d-2fe0935f907c",
+        "Errors": [
+          {
+            "NextAction": "144a5321-395d-4d27-9c2d-2fe0935f907c",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "144a5321-395d-4d27-9c2d-2fe0935f907c",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.Attributes.menuSelection"
+      },
+      "Transitions": {
+        "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+        "Errors": [
+          {
+            "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "2dc12892-50b7-4e01-abd5-53300933d8b9",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "PolicyRenewal"
+              ]
+            }
+          },
+          {
+            "NextAction": "4ade6430-a681-434c-ae2b-dd4edbd55c92",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Claims"
+              ]
+            }
+          },
+          {
+            "NextAction": "3f4ca288-39b5-43bb-b8ea-e6f3c10b74f8",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "PremiumPayment"
+              ]
+            }
+          },
+          {
+            "NextAction": "250d3438-f3cb-49d4-915e-94219a441a70",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "UpdateDetails"
+              ]
+            }
+          },
+          {
+            "NextAction": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "GeneralAgent"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "2dc12892-50b7-4e01-abd5-53300933d8b9",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{QUEUE_RENEWALS}}"
+      },
+      "Transitions": {
+        "NextAction": "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f",
+        "Errors": [
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "4ade6430-a681-434c-ae2b-dd4edbd55c92",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{QUEUE_CLAIMS}}"
+      },
+      "Transitions": {
+        "NextAction": "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f",
+        "Errors": [
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "3f4ca288-39b5-43bb-b8ea-e6f3c10b74f8",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{QUEUE_PAYMENTS}}"
+      },
+      "Transitions": {
+        "NextAction": "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f",
+        "Errors": [
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "250d3438-f3cb-49d4-915e-94219a441a70",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{QUEUE_CUSTOMERSERVICE}}"
+      },
+      "Transitions": {
+        "NextAction": "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f",
+        "Errors": [
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "556d2403-27ea-4934-ba0b-c6751eb1cac1",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "{{QUEUE_GENERAL}}"
+      },
+      "Transitions": {
+        "NextAction": "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f",
+        "Errors": [
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "6b7aaa1d-89df-44ab-a9ca-59b04b2b6f8f",
+      "Type": "TransferContactToQueue",
+      "Parameters": {},
+      "Transitions": {
+        "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+        "Errors": [
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "QueueAtCapacity"
+          },
+          {
+            "NextAction": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "351dd95f-1669-4364-a8ff-9f033ec738f1",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Thank you for calling SecureLife Insurance. Goodbye."
+      },
+      "Transitions": {
+        "NextAction": "3f61e358-0b2e-496d-9d98-bd0bb6ab759b",
+        "Errors": [
+          {
+            "NextAction": "3f61e358-0b2e-496d-9d98-bd0bb6ab759b",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "a5a62b1f-bc07-421d-a5e6-817338880b11",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Sorry, we are unable to connect your call right now. Please try again later. Goodbye."
+      },
+      "Transitions": {
+        "NextAction": "3f61e358-0b2e-496d-9d98-bd0bb6ab759b",
+        "Errors": [
+          {
+            "NextAction": "3f61e358-0b2e-496d-9d98-bd0bb6ab759b",
+            "ErrorType": "NoMatchingError"
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "3f61e358-0b2e-496d-9d98-bd0bb6ab759b",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {}
+    }
+  ]
+}

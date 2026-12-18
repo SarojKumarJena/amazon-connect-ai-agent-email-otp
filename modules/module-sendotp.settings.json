@@ -1,0 +1,25 @@
+{
+  "resultData": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "SENT, NOT_FOUND, MULTIPLE_FOUND, NO_EMAIL, RATE_LIMITED, RESEND_LIMIT or ERROR"
+        },
+        "maskedEmail": {
+          "type": "string",
+          "description": "Masked email the code was sent to"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Caller first name"
+        },
+        "expiresInMinutes": {
+          "type": "string",
+          "description": "Minutes until the code expires"
+        }
+      }
+    }
+  }
+}
