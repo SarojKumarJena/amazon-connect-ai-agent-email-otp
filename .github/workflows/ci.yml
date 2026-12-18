@@ -1,0 +1,25 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install boto3 pyyaml
+      - name: Compile scripts
+        run: python -m py_compile deploy.py cleanup.py
+      - name: Validate JSON and YAML
+        run: |
+          python - <<'PY'
+          import json, glob, yaml
+          for f in glob.glob('**/*.json', recursive=True): json.load(open(f))
+          d = yaml.safe_load(open('ai-agent/orchestration-prompt.yaml'))
+          assert 'system' in d and 'messages' in d
+          for name in ['SendOtp', 'VerifyOtp', 'Escalate']:
+              assert name in d['system'], name
+          t = open('flows/inbound-flow.template.json').read()
+          assert 'x-amz-lex:q-in-connect:session-arn' in t
+          print('ok')
+          PY
