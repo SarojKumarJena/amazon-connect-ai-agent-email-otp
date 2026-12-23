@@ -13,7 +13,9 @@ A working **Amazon Connect AI agent** (Amazon Q in Connect) that answers the pho
 
 This repo builds on the email OTP backend in [amazon-connect-email-otp](https://github.com/SarojKumarJena/amazon-connect-email-otp) (GenerateOtp / VerifyOtp Lambdas, DynamoDB, SES, Secrets Manager). Deploy that first.
 
-Full walkthrough: [Amazon Connect AI agent with OTP verification](https://kloudmint.com/blog/amazon-connect-ai-agent-otp-conversational-ivr/)
+Full walkthrough: [Amazon Connect AI agent with OTP verification](https://kloudmint.com/blog/amazon-connect-ai-agent-otp-conversational-ivr/) · Video: [YouTube](https://youtu.be/cvPZtZWavZw)
+
+**Series:** Part 1 (this repo): OTP verification · [Part 2: knowledge base answers](https://github.com/SarojKumarJena/amazon-connect-ai-agent-knowledge-base) · Part 3: self-service (coming next)
 
 ## How a call works
 
